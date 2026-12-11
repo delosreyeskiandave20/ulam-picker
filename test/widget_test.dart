@@ -167,7 +167,7 @@ void main() {
 
     await tester.tap(find.text('Pick an ulam'));
     await tester.pumpAndSettle();
-    expect(find.text('19 dishes to choose from'), findsOneWidget);
+    expect(find.text('25 dishes to choose from'), findsOneWidget);
 
     Future<void> tapChip(String label) async {
       await tester.ensureVisible(find.text(label));
@@ -205,6 +205,29 @@ void main() {
       matching: find.byWidgetPredicate((w) => w is FilledButton),
     ));
     expect(spin.onPressed, isNull);
+  });
+
+  testWidgets('Egg & Tofu and Noodles categories list their dishes',
+      (tester) async {
+    await tester.pumpWidget(const UlamPickerApp());
+    await tester.tap(find.descendant(
+      of: find.byType(NavigationBar),
+      matching: find.byIcon(Icons.category_outlined),
+    ));
+    await tester.pumpAndSettle();
+
+    for (final (category, dish) in [
+      ('Egg & Tofu', 'Tortang Talong'),
+      ('Noodles', 'Pancit Palabok'),
+    ]) {
+      await tester.scrollUntilVisible(find.text(category), 200,
+          scrollable: find.byType(Scrollable).first);
+      await tester.tap(find.text(category));
+      await tester.pumpAndSettle();
+      expect(find.text(dish), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
   });
 
   testWidgets('gear icon on Home opens Settings', (tester) async {
