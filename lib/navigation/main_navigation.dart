@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../screens/categories_screen.dart';
+import '../screens/dishes_screen.dart';
 import '../screens/favorites_screen.dart';
+import '../screens/history_screen.dart';
 import '../screens/home_screen.dart';
-import '../screens/settings_screen.dart';
-import '../screens/ulam_list_screen.dart';
 
 /// One tab in the bottom navigation bar.
 class _NavItem {
@@ -39,22 +40,28 @@ class _MainNavigationState extends State<MainNavigation> {
       screen: HomeScreen(),
     ),
     _NavItem(
-      label: 'Ulam',
+      label: 'Dishes',
       icon: Icons.restaurant_menu_outlined,
       selectedIcon: Icons.restaurant_menu,
-      screen: UlamListScreen(),
+      screen: DishesScreen(),
+    ),
+    _NavItem(
+      label: 'Categories',
+      icon: Icons.category_outlined,
+      selectedIcon: Icons.category,
+      screen: CategoriesScreen(),
+    ),
+    _NavItem(
+      label: 'History',
+      icon: Icons.history_outlined,
+      selectedIcon: Icons.history,
+      screen: HistoryScreen(),
     ),
     _NavItem(
       label: 'Favorites',
       icon: Icons.favorite_border,
       selectedIcon: Icons.favorite,
       screen: FavoritesScreen(),
-    ),
-    _NavItem(
-      label: 'Settings',
-      icon: Icons.settings_outlined,
-      selectedIcon: Icons.settings,
-      screen: SettingsScreen(),
     ),
   ];
 

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/empty_state.dart';
+
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});
 
@@ -7,7 +9,10 @@ class FavoritesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Favorites')),
-      body: const Center(child: Text('No favorites yet')),
+      body: const EmptyState(
+        icon: Icons.favorite_border,
+        message: 'No favorites yet',
+      ),
     );
   }
 }

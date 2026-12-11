@@ -7,18 +7,29 @@ void main() {
   testWidgets('bottom nav switches between screens', (tester) async {
     await tester.pumpWidget(const UlamPickerApp());
 
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byType(NavigationDestination), findsNWidgets(5));
     expect(find.text('Ano ang ulam natin?'), findsOneWidget);
 
-    await tester.tap(find.text('Favorites'));
-    await tester.pumpAndSettle();
-    expect(find.text('No favorites yet'), findsOneWidget);
+    final tabs = {
+      Icons.restaurant_menu_outlined: 'No dishes yet',
+      Icons.category_outlined: 'No categories yet',
+      Icons.history_outlined: 'No history yet',
+      Icons.favorite_border: 'No favorites yet',
+    };
+    for (final MapEntry(key: icon, value: message) in tabs.entries) {
+      await tester.tap(find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.byIcon(icon),
+      ));
+      await tester.pumpAndSettle();
+      expect(find.text(message), findsOneWidget);
+    }
+  });
 
-    await tester.tap(find.byIcon(Icons.restaurant_menu_outlined));
-    await tester.pumpAndSettle();
-    expect(find.text('Adobo'), findsOneWidget);
+  testWidgets('gear icon on Home opens Settings', (tester) async {
+    await tester.pumpWidget(const UlamPickerApp());
 
-    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
     expect(find.text('Ulam Picker v1.0.0'), findsOneWidget);
   });
