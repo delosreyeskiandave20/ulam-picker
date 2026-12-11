@@ -63,6 +63,7 @@ const List<Dish> dishes = [
     description: 'Pork braised in soy sauce, vinegar, garlic and bay leaves '
         'until tender and glossy.',
     cookMinutes: 60,
+    price: 120,
     ingredients: ['Pork belly', 'Soy sauce', 'Vinegar', 'Garlic', 'Bay leaves',
       'Peppercorns'],
   ),
@@ -73,6 +74,7 @@ const List<Dish> dishes = [
     description: 'Boiled then deep-fried pork belly with crackling skin, '
         'served with liver sauce or spiced vinegar.',
     cookMinutes: 90,
+    price: 150,
     ingredients: ['Pork belly', 'Salt', 'Peppercorns', 'Bay leaves', 'Oil'],
   ),
   Dish(
@@ -82,6 +84,7 @@ const List<Dish> dishes = [
     description: 'Diced pork and liver stewed in tomato sauce with potatoes, '
         'carrots and raisins.',
     cookMinutes: 50,
+    price: 110,
     ingredients: ['Pork', 'Pork liver', 'Tomato sauce', 'Potatoes', 'Carrots',
       'Raisins'],
   ),
@@ -92,6 +95,7 @@ const List<Dish> dishes = [
     description: 'Chopped grilled pork with onions, chili and calamansi, '
         'served sizzling.',
     cookMinutes: 45,
+    price: 140,
     ingredients: ['Pork face and ears', 'Onion', 'Chili', 'Calamansi', 'Egg'],
   ),
   // Chicken
@@ -102,6 +106,7 @@ const List<Dish> dishes = [
     description: 'Chicken simmered in soy sauce, vinegar and garlic. '
         'The classic Filipino ulam.',
     cookMinutes: 45,
+    price: 110,
     ingredients: ['Chicken', 'Soy sauce', 'Vinegar', 'Garlic', 'Bay leaves'],
   ),
   Dish(
@@ -111,6 +116,7 @@ const List<Dish> dishes = [
     description: 'Chicken stewed in tomato sauce with potatoes, carrots and '
         'bell peppers.',
     cookMinutes: 45,
+    price: 110,
     ingredients: ['Chicken', 'Tomato sauce', 'Potatoes', 'Carrots',
       'Bell pepper'],
   ),
@@ -121,6 +127,7 @@ const List<Dish> dishes = [
     description: 'Grilled chicken marinated in calamansi, lemongrass and '
         'annatto oil.',
     cookMinutes: 60,
+    price: 130,
     ingredients: ['Chicken', 'Calamansi', 'Lemongrass', 'Annatto oil',
       'Garlic'],
   ),
@@ -132,6 +139,7 @@ const List<Dish> dishes = [
     description: 'Rich beef stew with tomato sauce, liver spread, potatoes '
         'and olives.',
     cookMinutes: 120,
+    price: 160,
     ingredients: ['Beef', 'Tomato sauce', 'Liver spread', 'Potatoes',
       'Bell pepper', 'Olives'],
   ),
@@ -142,6 +150,7 @@ const List<Dish> dishes = [
     description: 'Thin beef slices in soy sauce and calamansi, topped with '
         'onion rings.',
     cookMinutes: 40,
+    price: 150,
     ingredients: ['Beef sirloin', 'Soy sauce', 'Calamansi', 'Onion'],
   ),
   Dish(
@@ -151,6 +160,7 @@ const List<Dish> dishes = [
     description: 'Oxtail and vegetables in a thick peanut sauce, served with '
         'bagoong.',
     cookMinutes: 150,
+    price: 180,
     ingredients: ['Oxtail', 'Peanut butter', 'Eggplant', 'String beans',
       'Pechay', 'Bagoong'],
   ),
@@ -162,6 +172,7 @@ const List<Dish> dishes = [
     description: 'Milkfish marinated in vinegar and garlic, then fried until '
         'crisp.',
     cookMinutes: 30,
+    price: 120,
     ingredients: ['Bangus', 'Vinegar', 'Garlic', 'Peppercorns', 'Salt'],
   ),
   Dish(
@@ -170,6 +181,7 @@ const List<Dish> dishes = [
     category: seafood,
     description: 'Shrimp cooked in coconut milk with squash and string beans.',
     cookMinutes: 30,
+    price: 170,
     ingredients: ['Shrimp', 'Coconut milk', 'Squash', 'String beans',
       'Garlic'],
   ),
@@ -180,6 +192,7 @@ const List<Dish> dishes = [
     description: 'Fried fish topped with a sweet and sour sauce and '
         'vegetables.',
     cookMinutes: 35,
+    price: 130,
     ingredients: ['Tilapia', 'Vinegar', 'Sugar', 'Bell pepper', 'Carrots',
       'Ginger'],
   ),
@@ -190,6 +203,7 @@ const List<Dish> dishes = [
     category: vegetables,
     description: 'Mixed vegetables sautéed with shrimp paste.',
     cookMinutes: 30,
+    price: 80,
     ingredients: ['Squash', 'Eggplant', 'Okra', 'Ampalaya', 'String beans',
       'Bagoong'],
   ),
@@ -199,6 +213,7 @@ const List<Dish> dishes = [
     category: vegetables,
     description: 'Mung bean stew with malunggay or ampalaya leaves.',
     cookMinutes: 45,
+    price: 60,
     ingredients: ['Mung beans', 'Garlic', 'Onion', 'Tomato', 'Malunggay'],
   ),
   Dish(
@@ -207,6 +222,7 @@ const List<Dish> dishes = [
     category: vegetables,
     description: 'Dried taro leaves simmered in coconut milk with chili.',
     cookMinutes: 60,
+    price: 80,
     ingredients: ['Taro leaves', 'Coconut milk', 'Chili', 'Ginger',
       'Shrimp paste'],
   ),
@@ -217,6 +233,7 @@ const List<Dish> dishes = [
     category: soup,
     description: 'Sour tamarind soup with pork and vegetables.',
     cookMinutes: 75,
+    price: 150,
     ingredients: ['Pork ribs', 'Tamarind', 'Radish', 'Kangkong',
       'String beans', 'Tomato'],
   ),
@@ -226,6 +243,7 @@ const List<Dish> dishes = [
     category: soup,
     description: 'Ginger chicken soup with green papaya and chili leaves.',
     cookMinutes: 45,
+    price: 120,
     ingredients: ['Chicken', 'Ginger', 'Green papaya', 'Chili leaves',
       'Fish sauce'],
   ),
@@ -235,6 +253,7 @@ const List<Dish> dishes = [
     category: soup,
     description: 'Beef shank and bone marrow soup with corn and cabbage.',
     cookMinutes: 180,
+    price: 190,
     ingredients: ['Beef shank', 'Corn', 'Cabbage', 'Pechay', 'Peppercorns'],
   ),
 ];

@@ -1,54 +1,74 @@
 import 'package:flutter/material.dart';
 
+import '../models/dish.dart';
 import '../state/ulam_state.dart';
+import '../utils/time_format.dart';
 import '../widgets/empty_state.dart';
 import 'dish_detail_screen.dart';
+import 'order_confirmation_screen.dart';
 
+/// Pickup orders the customer placed and dishes they picked to eat.
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final picks = UlamScope.of(context).picks;
+    final theme = Theme.of(context);
+    final state = UlamScope.of(context);
+    final orders = state.orders;
+    final picks = state.picks;
+
+    Widget header(String text) => Padding(
+          padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
+          child: Text(text, style: theme.textTheme.titleMedium),
+        );
+
     return Scaffold(
       appBar: AppBar(title: const Text('History')),
-      body: picks.isEmpty
+      body: orders.isEmpty && picks.isEmpty
           ? const EmptyState(icon: Icons.history, message: 'No history yet')
-          : ListView.builder(
+          : ListView(
               padding: const EdgeInsets.all(12),
-              itemCount: picks.length,
-              itemBuilder: (context, index) {
-                final pick = picks[index];
-                final category = pick.dish.category;
-                return Card(
-                  child: ListTile(
-                    leading: CircleAvatar(
-                      backgroundColor: category.color.withValues(alpha: 0.15),
-                      child: Icon(category.icon, color: category.color),
+              children: [
+                if (orders.isNotEmpty) header('Pickup orders'),
+                for (final order in orders)
+                  Card(
+                    child: ListTile(
+                      leading: const CircleAvatar(
+                        child: Icon(Icons.storefront),
+                      ),
+                      title: Text('Order #${order.number} · '
+                          '${formatPeso(order.total)}'),
+                      subtitle: Text('${order.itemCount} items · pick up '
+                          '${formatDayAndTime(order.pickupAt)}'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              OrderConfirmationScreen(order: order),
+                        ),
+                      ),
                     ),
-                    title: Text(pick.dish.name),
-                    subtitle: Text(
-                        '${category.name} · ${formatPickTime(pick.pickedAt)}'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => openDish(context, pick.dish),
                   ),
-                );
-              },
+                if (picks.isNotEmpty) header('Picked to eat'),
+                for (final pick in picks)
+                  Card(
+                    child: ListTile(
+                      leading: CircleAvatar(
+                        backgroundColor:
+                            pick.dish.category.color.withValues(alpha: 0.15),
+                        child: Icon(pick.dish.category.icon,
+                            color: pick.dish.category.color),
+                      ),
+                      title: Text(pick.dish.name),
+                      subtitle: Text('${pick.dish.category.name} · '
+                          '${formatDayAndTime(pick.pickedAt)}'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => openDish(context, pick.dish),
+                    ),
+                  ),
+              ],
             ),
     );
   }
-}
-
-const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug',
-  'Sep', 'Oct', 'Nov', 'Dec'];
-
-/// "Today, 7:05 PM" for today, otherwise "Dec 10, 7:05 PM".
-String formatPickTime(DateTime time, {DateTime? now}) {
-  now ??= DateTime.now();
-  final hour = time.hour % 12 == 0 ? 12 : time.hour % 12;
-  final minute = time.minute.toString().padLeft(2, '0');
-  final clock = '$hour:$minute ${time.hour < 12 ? 'AM' : 'PM'}';
-  final isToday =
-      time.year == now.year && time.month == now.month && time.day == now.day;
-  return isToday ? 'Today, $clock' : '${_months[time.month - 1]} ${time.day}, $clock';
 }

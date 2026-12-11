@@ -67,6 +67,54 @@ void main() {
     expect(find.text('Adobong Baboy'), findsOneWidget);
   });
 
+  testWidgets('add dishes to the tray and place a pickup order',
+      (tester) async {
+    await tester.pumpWidget(const UlamPickerApp());
+
+    await tester.tap(find.descendant(
+      of: find.byType(NavigationBar),
+      matching: find.byIcon(Icons.category_outlined),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pork'));
+    await tester.pumpAndSettle();
+
+    // Two Adobong Baboy (₱120) from the list, one Sisig (₱140) from its page.
+    await tester.tap(find.byTooltip('Add Adobong Baboy to tray'));
+    await tester.tap(find.byTooltip('Add Adobong Baboy to tray'));
+    await tester.pump();
+    await tester.tap(find.text('Sisig'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add to tray'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Tray'));
+    await tester.pumpAndSettle();
+    expect(find.text('Total (3 items)'), findsOneWidget);
+    expect(find.text('₱380'), findsOneWidget);
+
+    // A name is required.
+    await tester.tap(find.textContaining('Place pickup order'));
+    await tester.pumpAndSettle();
+    expect(find.text('Please enter a name'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'Juan');
+    await tester.tap(find.textContaining('Place pickup order'));
+    await tester.pumpAndSettle();
+    expect(find.text('Order #1001'), findsWidgets);
+    expect(find.text('Salamat, Juan!'), findsOneWidget);
+
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.descendant(
+      of: find.byType(NavigationBar),
+      matching: find.byIcon(Icons.history_outlined),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Order #1001 · ₱380'), findsOneWidget);
+  });
+
   testWidgets('gear icon on Home opens Settings', (tester) async {
     await tester.pumpWidget(const UlamPickerApp());
 

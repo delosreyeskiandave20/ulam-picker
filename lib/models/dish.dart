@@ -25,6 +25,7 @@ class Dish {
     required this.category,
     required this.description,
     required this.cookMinutes,
+    required this.price,
     required this.ingredients,
   });
 
@@ -33,5 +34,19 @@ class Dish {
   final UlamCategory category;
   final String description;
   final int cookMinutes;
+
+  /// Price of one serving, in pesos.
+  final int price;
   final List<String> ingredients;
+}
+
+/// Formats a peso amount, e.g. 1250 -> "₱1,250".
+String formatPeso(int amount) {
+  final digits = amount.toString();
+  final buffer = StringBuffer();
+  for (var i = 0; i < digits.length; i++) {
+    if (i > 0 && (digits.length - i) % 3 == 0) buffer.write(',');
+    buffer.write(digits[i]);
+  }
+  return '₱$buffer';
 }
