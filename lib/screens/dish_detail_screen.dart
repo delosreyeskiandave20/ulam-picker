@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../models/dish.dart';
 import '../state/ulam_state.dart';
+import '../widgets/tray_button.dart';
 
 /// Records [dish] as viewed and opens its detail screen.
 void openDish(BuildContext context, Dish dish) {
   UlamScope.read(context).markViewed(dish);
-  Navigator.of(
-    context,
-  ).push(MaterialPageRoute<void>(builder: (_) => DishDetailScreen(dish: dish)));
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(builder: (_) => DishDetailScreen(dish: dish)),
+  );
 }
 
 class DishDetailScreen extends StatelessWidget {
@@ -20,12 +21,15 @@ class DishDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final color = dish.category.color;
-    final pickCount = UlamScope.of(context).picks
-        .where((p) => p.dish == dish)
-        .length;
+    final state = UlamScope.of(context);
+    final pickCount = state.picks.where((p) => p.dish == dish).length;
+    final inTray = state.quantityInTray(dish);
 
     return Scaffold(
-      appBar: AppBar(title: Text(dish.name)),
+      appBar: AppBar(
+        title: Text(dish.name),
+        actions: const [TrayButton()],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -38,7 +42,20 @@ class DishDetailScreen extends StatelessWidget {
             child: Icon(dish.category.icon, size: 80, color: color),
           ),
           const SizedBox(height: 16),
-          Text(dish.name, style: theme.textTheme.headlineSmall),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(dish.name, style: theme.textTheme.headlineSmall),
+              ),
+              Text(
+                formatPeso(dish.price),
+                style: theme.textTheme.headlineSmall
+                    ?.copyWith(color: theme.colorScheme.primary),
+              ),
+            ],
+          ),
+          Text('per serving', style: theme.textTheme.bodySmall),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -56,6 +73,11 @@ class DishDetailScreen extends StatelessWidget {
                 Chip(
                   avatar: const Icon(Icons.check_circle, size: 18),
                   label: Text('Picked ${pickCount}x'),
+                ),
+              if (inTray > 0)
+                Chip(
+                  avatar: const Icon(Icons.shopping_bag, size: 18),
+                  label: Text('$inTray in tray'),
                 ),
             ],
           ),
@@ -80,21 +102,35 @@ class DishDetailScreen extends StatelessWidget {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: FilledButton.icon(
-            onPressed: () {
-              UlamScope.read(context).pick(dish);
-              ScaffoldMessenger.of(context)
-                ..hideCurrentSnackBar()
-                ..showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      'You picked ${dish.name}! See it in History.',
-                    ),
-                  ),
-                );
-            },
-            icon: const Icon(Icons.check),
-            label: const Text('Pick this ulam'),
+          child: Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () {
+                    UlamScope.read(context).pick(dish);
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(SnackBar(
+                        content: Text(
+                            'You picked ${dish.name}! See it in History.'),
+                      ));
+                  },
+                  icon: const Icon(Icons.check),
+                  label: const Text('Pick this ulam'),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: () {
+                    UlamScope.read(context).addToTray(dish);
+                    showAddedToTray(context, dish.name);
+                  },
+                  icon: const Icon(Icons.add_shopping_cart),
+                  label: const Text('Add to tray'),
+                ),
+              ),
+            ],
           ),
         ),
       ),
