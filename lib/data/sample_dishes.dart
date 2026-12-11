@@ -44,6 +44,20 @@ const soup = UlamCategory(
   icon: Icons.soup_kitchen,
   color: Colors.deepOrange,
 );
+const eggAndTofu = UlamCategory(
+  id: 'egg-tofu',
+  name: 'Egg & Tofu',
+  tagalogName: 'Itlog at Tokwa',
+  icon: Icons.egg,
+  color: Colors.orange,
+);
+const noodles = UlamCategory(
+  id: 'noodles',
+  name: 'Noodles',
+  tagalogName: 'Pancit',
+  icon: Icons.ramen_dining,
+  color: Colors.indigo,
+);
 
 const List<UlamCategory> categories = [
   pork,
@@ -52,6 +66,8 @@ const List<UlamCategory> categories = [
   seafood,
   vegetables,
   soup,
+  eggAndTofu,
+  noodles,
 ];
 
 const List<Dish> dishes = [
@@ -255,6 +271,72 @@ const List<Dish> dishes = [
     cookMinutes: 180,
     price: 190,
     ingredients: ['Beef shank', 'Corn', 'Cabbage', 'Pechay', 'Peppercorns'],
+  ),
+  // Egg & Tofu
+  Dish(
+    id: 'tortang-talong',
+    name: 'Tortang Talong',
+    category: eggAndTofu,
+    description: 'Grilled eggplant flattened, dipped in beaten egg and fried '
+        'into an omelette.',
+    cookMinutes: 25,
+    price: 70,
+    ingredients: ['Eggplant', 'Egg', 'Garlic', 'Salt', 'Oil'],
+  ),
+  Dish(
+    id: 'tokwat-baboy',
+    name: "Tokwa't Baboy",
+    category: eggAndTofu,
+    description: 'Fried tofu and boiled pork tossed in a soy-vinegar dip with '
+        'onion and chili.',
+    cookMinutes: 40,
+    price: 100,
+    ingredients: ['Tofu', 'Pork belly', 'Soy sauce', 'Vinegar', 'Onion',
+      'Chili'],
+  ),
+  Dish(
+    id: 'tortang-giniling',
+    name: 'Tortang Giniling',
+    category: eggAndTofu,
+    description: 'Omelette packed with sautéed ground meat, potatoes and '
+        'tomato.',
+    cookMinutes: 30,
+    price: 90,
+    ingredients: ['Egg', 'Ground pork', 'Potatoes', 'Tomato', 'Onion'],
+  ),
+  // Noodles
+  Dish(
+    id: 'pancit-canton',
+    name: 'Pancit Canton',
+    category: noodles,
+    description: 'Stir-fried egg noodles with pork, shrimp and mixed '
+        'vegetables.',
+    cookMinutes: 35,
+    price: 110,
+    ingredients: ['Canton noodles', 'Pork', 'Shrimp', 'Cabbage', 'Carrots',
+      'Soy sauce'],
+  ),
+  Dish(
+    id: 'pancit-bihon',
+    name: 'Pancit Bihon',
+    category: noodles,
+    description: 'Thin rice noodles stir-fried with chicken and vegetables, '
+        'served with calamansi.',
+    cookMinutes: 30,
+    price: 100,
+    ingredients: ['Rice noodles', 'Chicken', 'Cabbage', 'Carrots',
+      'Snow peas', 'Calamansi'],
+  ),
+  Dish(
+    id: 'pancit-palabok',
+    name: 'Pancit Palabok',
+    category: noodles,
+    description: 'Rice noodles in a shrimp and annatto sauce, topped with '
+        'chicharon, egg and tinapa flakes.',
+    cookMinutes: 50,
+    price: 130,
+    ingredients: ['Rice noodles', 'Shrimp', 'Annatto', 'Chicharon', 'Egg',
+      'Smoked fish'],
   ),
 ];
 
