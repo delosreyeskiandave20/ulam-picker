@@ -12,6 +12,7 @@ class CategoriesScreen extends StatelessWidget {
       body: const EmptyState(
         icon: Icons.category,
         message: 'No categories yet',
+        hint: 'Group your dishes, like pork, chicken, or gulay.',
       ),
     );
   }

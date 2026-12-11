@@ -12,6 +12,7 @@ class DishesScreen extends StatelessWidget {
       body: const EmptyState(
         icon: Icons.restaurant_menu,
         message: 'No dishes yet',
+        hint: 'Your ulam list will show up here.',
       ),
     );
   }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'navigation/main_navigation.dart';
+import 'theme/app_theme.dart';
 
 void main() {
   runApp(const UlamPickerApp());
@@ -14,10 +15,9 @@ class UlamPickerApp extends StatelessWidget {
     return MaterialApp(
       title: 'Ulam Picker',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
-        useMaterial3: true,
-      ),
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.system,
       home: const MainNavigation(),
     );
   }

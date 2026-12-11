@@ -12,6 +12,7 @@ class HistoryScreen extends StatelessWidget {
       body: const EmptyState(
         icon: Icons.history,
         message: 'No history yet',
+        hint: 'Ulam you pick will be listed here.',
       ),
     );
   }

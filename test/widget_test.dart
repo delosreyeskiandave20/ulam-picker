@@ -26,6 +26,20 @@ void main() {
     }
   });
 
+  testWidgets('quick access tile switches tab', (tester) async {
+    await tester.pumpWidget(const UlamPickerApp());
+
+    final tile = find.descendant(
+      of: find.byType(Card),
+      matching: find.text('History'),
+    );
+    await tester.ensureVisible(tile);
+    await tester.pumpAndSettle();
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(find.text('No history yet'), findsOneWidget);
+  });
+
   testWidgets('gear icon on Home opens Settings', (tester) async {
     await tester.pumpWidget(const UlamPickerApp());
 

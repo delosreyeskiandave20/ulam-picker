@@ -10,8 +10,9 @@ class FavoritesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Favorites')),
       body: const EmptyState(
-        icon: Icons.favorite_border,
+        icon: Icons.favorite,
         message: 'No favorites yet',
+        hint: 'Tap the heart on a dish to save it here.',
       ),
     );
   }
