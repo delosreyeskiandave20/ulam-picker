@@ -26,6 +26,7 @@ class Dish {
     required this.description,
     required this.cookMinutes,
     required this.ingredients,
+    required this.steps,
   });
 
   final String id;
@@ -34,4 +35,7 @@ class Dish {
   final String description;
   final int cookMinutes;
   final List<String> ingredients;
+
+  /// Cooking instructions, in order.
+  final List<String> steps;
 }

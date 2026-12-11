@@ -11,7 +11,7 @@ void main() {
     expect(find.text('Ano ang ulam natin?'), findsOneWidget);
 
     final tabs = {
-      Icons.restaurant_menu_outlined: 'Adobong Manok',
+      Icons.restaurant_menu_outlined: 'Chicken Adobo',
       Icons.category_outlined: 'Browse by category',
       Icons.history_outlined: 'No history yet',
       Icons.favorite_border: 'No favorites yet',
