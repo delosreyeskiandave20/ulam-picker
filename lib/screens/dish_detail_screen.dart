@@ -93,7 +93,33 @@ class DishDetailScreen extends StatelessWidget {
                 children: [
                   Icon(Icons.circle, size: 8, color: color),
                   const SizedBox(width: 12),
-                  Text(ingredient, style: theme.textTheme.bodyMedium),
+                  Expanded(
+                    child: Text(ingredient, style: theme.textTheme.bodyMedium),
+                  ),
+                ],
+              ),
+            ),
+          const SizedBox(height: 24),
+          Text('How to cook', style: theme.textTheme.titleMedium),
+          const SizedBox(height: 8),
+          for (final (i, step) in dish.steps.indexed)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CircleAvatar(
+                    radius: 12,
+                    backgroundColor: color.withValues(alpha: 0.15),
+                    child: Text(
+                      '${i + 1}',
+                      style: theme.textTheme.labelSmall?.copyWith(color: color),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(step, style: theme.textTheme.bodyMedium),
+                  ),
                 ],
               ),
             ),

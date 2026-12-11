@@ -11,7 +11,7 @@ void main() {
     expect(find.text('Ano ang ulam natin?'), findsOneWidget);
 
     final tabs = {
-      Icons.restaurant_menu_outlined: 'Adobong Manok',
+      Icons.restaurant_menu_outlined: 'Chicken Adobo',
       Icons.category_outlined: 'Browse by category',
       Icons.history_outlined: 'No history yet',
       Icons.favorite_border: 'No favorites yet',
@@ -148,8 +148,8 @@ void main() {
 
     await tester.enterText(find.byType(SearchBar), 'coconut');
     await tester.pumpAndSettle();
-    expect(find.text('2 dishes found'), findsOneWidget);
-    expect(find.text('Laing'), findsOneWidget);
+    expect(find.text('5 dishes found'), findsOneWidget);
+    expect(find.text('Chicken Inasal'), findsOneWidget);
     expect(find.text('Browse by category'), findsNothing);
 
     await tester.enterText(find.byType(SearchBar), 'pizza');

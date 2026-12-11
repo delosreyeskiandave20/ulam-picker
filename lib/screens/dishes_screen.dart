@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../data/sample_dishes.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/tab_page.dart';
+import 'dish_detail_screen.dart';
 
 class DishesScreen extends StatefulWidget {
   const DishesScreen({super.key});
@@ -14,17 +16,17 @@ class _DishesScreenState extends State<DishesScreen> {
   // Kept in memory only: the list resets to these starter dishes
   // when the app restarts.
   final List<String> _dishes = [
-    'Adobong Manok',
+    'Chicken Adobo',
     'Sinigang na Baboy',
     'Kare-Kare',
     'Sisig',
-    'Tinola',
+    'Tinolang Manok',
     'Bistek Tagalog',
     'Pinakbet',
     'Lechon Kawali',
     'Menudo',
-    'Caldereta',
-    'Afritada',
+    'Beef Caldereta',
+    'Chicken Afritada',
     'Nilagang Baka',
     'Ginataang Kalabasa',
     'Pork Giniling',
@@ -115,7 +117,8 @@ class _DishesScreenState extends State<DishesScreen> {
   }
 }
 
-/// One dish in the list: swipe left or tap the bin to delete.
+/// One dish in the list: tap to see its recipe, swipe left or tap the
+/// bin to delete.
 class _DishCard extends StatelessWidget {
   const _DishCard({required this.name, required this.onDelete});
 
@@ -133,6 +136,7 @@ class _DishCard extends StatelessWidget {
       (scheme.secondaryContainer, scheme.onSecondaryContainer),
       (scheme.tertiaryContainer, scheme.onTertiaryContainer),
     ];
+    final recipe = dishNamed(name);
     final (bg, fg) = accents[name.codeUnits.fold(0, (a, b) => a + b) % 3];
 
     return Dismissible(
@@ -178,6 +182,10 @@ class _DishCard extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
+          subtitle: Text(
+            recipe == null ? 'No recipe yet' : 'Tap for ingredients and steps',
+          ),
+          onTap: recipe == null ? null : () => openDish(context, recipe),
           trailing: IconButton(
             tooltip: 'Delete',
             icon: Icon(Icons.delete_outline, color: scheme.onSurfaceVariant),

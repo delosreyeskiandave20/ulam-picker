@@ -27,6 +27,7 @@ class Dish {
     required this.cookMinutes,
     required this.price,
     required this.ingredients,
+    required this.steps,
   });
 
   final String id;
@@ -38,6 +39,9 @@ class Dish {
   /// Price of one serving, in pesos.
   final int price;
   final List<String> ingredients;
+
+  /// Cooking instructions, in order.
+  final List<String> steps;
 }
 
 /// Formats a peso amount, e.g. 1250 -> "₱1,250".
