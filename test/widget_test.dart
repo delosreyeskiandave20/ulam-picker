@@ -17,10 +17,12 @@ void main() {
       Icons.favorite_border: 'No favorites yet',
     };
     for (final MapEntry(key: icon, value: message) in tabs.entries) {
-      await tester.tap(find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.byIcon(icon),
-      ));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.byIcon(icon),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(find.text(message), findsOneWidget);
     }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../navigation/main_navigation.dart';
+import '../widgets/tab_page.dart';
 import 'settings_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -19,53 +20,49 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Ulam Picker'),
-        actions: [
-          IconButton(
-            tooltip: 'Settings',
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
-            ),
+    return TabPage(
+      title: 'Ulam Picker',
+      subtitle: _greeting(DateTime.now().hour),
+      actions: [
+        IconButton(
+          tooltip: 'Settings',
+          icon: const Icon(Icons.settings_outlined),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
           ),
-          const SizedBox(width: 8),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-        children: [
-          Text(
-            _greeting(DateTime.now().hour),
-            style: theme.textTheme.titleMedium
-                ?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-          const SizedBox(height: 16),
-          const _HeroCard(),
-          const SizedBox(height: 28),
-          Text(
-            'Quick access',
-            style: theme.textTheme.titleMedium
-                ?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 12),
-          GridView.count(
-            crossAxisCount: 2,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            childAspectRatio: 1.6,
+        ),
+      ],
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+          sliver: SliverList.list(
             children: [
-              for (var i = 1; i < navTabs.length; i++)
-                _QuickTile(tab: navTabs[i], onTap: () => onOpenTab(i)),
+              const _HeroCard(),
+              const SizedBox(height: 28),
+              Text(
+                'Quick access',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 12),
+              GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                childAspectRatio: 1.6,
+                children: [
+                  for (var i = 1; i < navTabs.length; i++)
+                    _QuickTile(tab: navTabs[i], onTap: () => onOpenTab(i)),
+                ],
+              ),
             ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -164,18 +161,16 @@ class _QuickTile extends StatelessWidget {
                   color: scheme.primaryContainer,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(
-                  tab.selectedIcon,
-                  color: scheme.onPrimaryContainer,
-                ),
+                child: Icon(tab.selectedIcon, color: scheme.onPrimaryContainer),
               ),
               Row(
                 children: [
                   Expanded(
                     child: Text(
                       tab.label,
-                      style: theme.textTheme.titleSmall
-                          ?.copyWith(fontWeight: FontWeight.w700),
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                   Icon(

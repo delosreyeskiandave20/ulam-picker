@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/empty_state.dart';
+import '../widgets/tab_page.dart';
 
 class DishesScreen extends StatefulWidget {
   const DishesScreen({super.key});
@@ -41,8 +42,7 @@ class _DishesScreenState extends State<DishesScreen> {
     final trimmed = name.trim();
     if (trimmed.isEmpty) return;
 
-    final exists =
-        _dishes.any((d) => d.toLowerCase() == trimmed.toLowerCase());
+    final exists = _dishes.any((d) => d.toLowerCase() == trimmed.toLowerCase());
     if (exists) {
       _showMessage('"$trimmed" is already in your list');
       return;
@@ -78,47 +78,112 @@ class _DishesScreenState extends State<DishesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Scaffold(
-      appBar: AppBar(title: const Text('Dishes')),
-      body: _dishes.isEmpty
-          ? const EmptyState(
-              icon: Icons.restaurant_menu,
-              message: 'No dishes yet',
-              hint: 'Tap "Add dish" to start your ulam list.',
-            )
-          : ListView.separated(
-              padding: const EdgeInsets.only(bottom: 88),
-              itemCount: _dishes.length,
-              separatorBuilder: (_, _) => const Divider(height: 1),
-              itemBuilder: (context, index) {
-                final dish = _dishes[index];
-                return Dismissible(
-                  key: ValueKey(dish),
-                  direction: DismissDirection.endToStart,
-                  background: Container(
-                    color: theme.colorScheme.error,
-                    alignment: Alignment.centerRight,
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
-                    child: Icon(Icons.delete, color: theme.colorScheme.onError),
-                  ),
-                  onDismissed: (_) => _deleteDish(index),
-                  child: ListTile(
-                    leading: const Icon(Icons.rice_bowl_outlined),
-                    title: Text(dish),
-                    trailing: IconButton(
-                      tooltip: 'Delete',
-                      icon: const Icon(Icons.delete_outline),
-                      onPressed: () => _deleteDish(index),
-                    ),
-                  ),
-                );
-              },
-            ),
+    final count = _dishes.length;
+    return TabPage(
+      title: 'Dishes',
+      subtitle: count == 0 ? null : '$count ${count == 1 ? 'dish' : 'dishes'}',
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _addDish,
         icon: const Icon(Icons.add),
         label: const Text('Add dish'),
+      ),
+      slivers: [
+        if (_dishes.isEmpty)
+          const SliverFillRemaining(
+            hasScrollBody: false,
+            child: EmptyState(
+              icon: Icons.restaurant_menu,
+              message: 'No dishes yet',
+              hint: 'Tap "Add dish" to start your ulam list.',
+            ),
+          )
+        else
+          SliverPadding(
+            // Bottom padding keeps the last card clear of the button.
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
+            sliver: SliverList.separated(
+              itemCount: _dishes.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 8),
+              itemBuilder: (context, index) => _DishCard(
+                name: _dishes[index],
+                onDelete: () => _deleteDish(index),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// One dish in the list: swipe left or tap the bin to delete.
+class _DishCard extends StatelessWidget {
+  const _DishCard({required this.name, required this.onDelete});
+
+  final String name;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    // Give each dish a stable accent color based on its name.
+    final accents = [
+      (scheme.primaryContainer, scheme.onPrimaryContainer),
+      (scheme.secondaryContainer, scheme.onSecondaryContainer),
+      (scheme.tertiaryContainer, scheme.onTertiaryContainer),
+    ];
+    final (bg, fg) = accents[name.codeUnits.fold(0, (a, b) => a + b) % 3];
+
+    return Dismissible(
+      key: ValueKey(name),
+      direction: DismissDirection.endToStart,
+      onDismissed: (_) => onDelete(),
+      background: Container(
+        decoration: BoxDecoration(
+          color: scheme.error,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        alignment: Alignment.centerRight,
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Delete',
+              style: TextStyle(
+                color: scheme.onError,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(Icons.delete, color: scheme.onError),
+          ],
+        ),
+      ),
+      child: Card(
+        child: ListTile(
+          contentPadding: const EdgeInsets.fromLTRB(12, 6, 4, 6),
+          leading: CircleAvatar(
+            radius: 22,
+            backgroundColor: bg,
+            child: Text(
+              name.characters.first.toUpperCase(),
+              style: TextStyle(color: fg, fontWeight: FontWeight.w700),
+            ),
+          ),
+          title: Text(
+            name,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          trailing: IconButton(
+            tooltip: 'Delete',
+            icon: Icon(Icons.delete_outline, color: scheme.onSurfaceVariant),
+            onPressed: onDelete,
+          ),
+        ),
       ),
     );
   }
