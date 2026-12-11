@@ -12,7 +12,7 @@ void main() {
 
     final tabs = {
       Icons.restaurant_menu_outlined: 'No dishes yet',
-      Icons.category_outlined: 'No categories yet',
+      Icons.category_outlined: 'Browse by category',
       Icons.history_outlined: 'No history yet',
       Icons.favorite_border: 'No favorites yet',
     };
@@ -24,6 +24,47 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(message), findsOneWidget);
     }
+  });
+
+  testWidgets('browse a category, view a dish, pick it', (tester) async {
+    await tester.pumpWidget(const UlamPickerApp());
+
+    Future<void> tapTab(IconData icon) async {
+      await tester.tap(find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.byIcon(icon),
+      ));
+      await tester.pumpAndSettle();
+    }
+
+    await tapTab(Icons.category_outlined);
+    expect(find.text('Recently viewed'), findsNothing);
+
+    await tester.tap(find.text('Pork'));
+    await tester.pumpAndSettle();
+    expect(find.text('Lechon Kawali'), findsOneWidget);
+
+    await tester.tap(find.text('Adobong Baboy'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ingredients'), findsOneWidget);
+
+    await tester.tap(find.text('Pick this ulam'));
+    await tester.pumpAndSettle();
+    expect(find.text('Picked 1x'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    // What the customer browsed shows up on Categories.
+    expect(find.text('Recently viewed'), findsOneWidget);
+    expect(find.widgetWithText(ActionChip, 'Adobong Baboy'), findsOneWidget);
+
+    // What the customer picked shows up in History.
+    await tapTab(Icons.history_outlined);
+    expect(find.text('No history yet'), findsNothing);
+    expect(find.text('Adobong Baboy'), findsOneWidget);
   });
 
   testWidgets('gear icon on Home opens Settings', (tester) async {
