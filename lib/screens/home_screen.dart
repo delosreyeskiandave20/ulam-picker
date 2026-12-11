@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../navigation/main_navigation.dart';
 import '../widgets/tab_page.dart';
+import 'picker_screen.dart';
 import 'settings_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -124,7 +125,9 @@ class _HeroCard extends StatelessWidget {
               backgroundColor: scheme.onPrimary,
               foregroundColor: scheme.primary,
             ),
-            onPressed: () {},
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const PickerScreen()),
+            ),
             icon: const Icon(Icons.casino),
             label: const Text('Pick an ulam'),
           ),
