@@ -161,6 +161,52 @@ void main() {
     expect(find.text('Browse by category'), findsOneWidget);
   });
 
+  testWidgets('Pick an ulam spins to a dish that fits the filters',
+      (tester) async {
+    await tester.pumpWidget(const UlamPickerApp());
+
+    await tester.tap(find.text('Pick an ulam'));
+    await tester.pumpAndSettle();
+    expect(find.text('19 dishes to choose from'), findsOneWidget);
+
+    Future<void> tapChip(String label) async {
+      await tester.ensureVisible(find.text(label));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
+    }
+
+    // Vegetables up to ₱100 leaves Pinakbet, Ginisang Monggo and Laing.
+    await tapChip('Vegetables');
+    await tapChip('Up to ₱100');
+    await tester.pumpAndSettle();
+    expect(find.text('3 dishes to choose from'), findsOneWidget);
+
+    await tester.tap(find.text('Spin'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ulam natin ngayon'), findsOneWidget);
+    expect(find.text('Spin again'), findsOneWidget);
+    final landed = ['Pinakbet', 'Ginisang Monggo', 'Laing']
+        .where((name) => find.text(name).evaluate().isNotEmpty);
+    expect(landed, hasLength(1));
+
+    await tapChip('Pick this ulam');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Kain na!'), findsOneWidget);
+
+    // Filters that match nothing disable the spin button.
+    await tapChip('Beef');
+    await tester.pumpAndSettle();
+    await tapChip('Vegetables');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('No dishes match'), findsOneWidget);
+    final spin = tester.widget<FilledButton>(find.ancestor(
+      of: find.text('Spin'),
+      matching: find.byWidgetPredicate((w) => w is FilledButton),
+    ));
+    expect(spin.onPressed, isNull);
+  });
+
   testWidgets('gear icon on Home opens Settings', (tester) async {
     await tester.pumpWidget(const UlamPickerApp());
 
